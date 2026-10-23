@@ -19,28 +19,27 @@ otherwise. Do NOT restate:
 - Global conventions (writing style, shell, tool preferences, etc.)
 - Tool usage rules (`gh` for GitHub, search tools over shell, etc.)
 - Git commit rules (author, sign-off, commit message style)
-- Content of the plan issue (the target reads it via `/gh-read-plan`)
+- Content of the plan (the target reads it via `/linear-read-plan`)
 
 ## What to include
 
 - **One-sentence goal**: what the target is being asked to do
-- **Plan reference**: if there is a plan issue, cite it as `owner/repo#N` and instruct the target to run
-  `/gh-read-plan owner/repo#N` at the start. Do not summarize the plan.
+- **Plan reference**: if there is a Linear plan, cite its issue or project as `ENG-N` and instruct the target to run
+  `/linear-read-plan ENG-N` at the start. Do not summarize the plan.
 - **Skill to invoke**: if a ready-made skill covers the target's job (see roles below), instruct the target to invoke
   it. Do NOT restate the skill's rules in the generated prompt; the target loads those itself.
 - **Recall**: if a durable-memory recall skill is configured, instruct the target to run it on the task's own terms
-  before starting non-trivial work. `/gh-read-plan` recalls on the plan issue's terms; this adds the task-specific
-  angle. Skip for trivial tasks: secretary updates, formatting fixes, mechanical edits.
+  before starting non-trivial work. Skip for trivial tasks: secretary updates, formatting fixes, mechanical edits.
 - **Pointers**: branch, worktree path, key file paths, sibling checkouts to avoid
 - **Hard constraints**: scope boundaries (no push, no PR create, no amend, no changes outside X, don't delete worktree,
   etc.)
 - **Expected output**: only specify this when there's no skill for the role, OR when the user wants output that differs
   from the skill's default.
 
-## Find the plan issue
+## Find the plan
 
-If a plan issue was referenced earlier in this conversation, use it. Otherwise ask the user whether there's a plan issue
-or other external context the target should load.
+If a Linear issue or project with a plan was referenced earlier in this conversation, use it. Otherwise ask the user
+whether there's a plan or other external context the target should load.
 
 ## Role-specific tailoring
 
@@ -51,11 +50,11 @@ non-skill-covered context (scope, constraints, refs).
 (articles, talks, docs) where the work is structural, not prose-drafting.
 - Expected output: design alternatives with pros/cons and confidence estimates, recommended approach, key risks, what
   will be hard to change later.
-- Constraints: do not write code or draft final prose. If producing a new plan, invoke `/gh-create-plan`. If updating
-  an existing plan, invoke `/gh-update-plan`.
+- Constraints: do not write code or draft final prose. If producing a new plan, invoke `/linear-create-plan`. If updating
+  an existing plan, invoke `/linear-update-plan`.
 
-**implementer** - always include `Invoke /gh-implement-plan owner/repo#N` in the generated prompt. The plan issue ref
-is required; if this session has one, use it. If not, ask the user.
+**implementer** - always include `Invoke /linear-implement-plan ENG-N` in the generated prompt. The plan ref is
+required; if this session has one, use it. If not, ask the user.
 - Add branch/worktree/constraints.
 - Implementers only commit locally. Never tell them to push, open PRs, or create PRs. The user handles that separately.
 - Always include: "As you implement, critically evaluate the plan and design. If you encounter something that seems
@@ -75,12 +74,12 @@ uncommitted changes there is no matching skill.
 - Expected output: the root cause with evidence (`file_path:line_number`, log excerpts), and a proposed fix.
 - Default constraint: do not apply the fix, just report the root cause.
 
-**secretary** - use `/gh-update-plan`. For keeping project tracking artifacts in sync with work done elsewhere.
-- Prompt: tell the target which artifacts to update and point at the skill. Provide the plan issue ref.
+**secretary** - use `/linear-update-plan`. For keeping project tracking artifacts in sync with work done elsewhere.
+- Prompt: tell the target which artifacts to update and point at the skill. Provide the plan ref.
 - Also handles: pure formatting fixes, trivial adjustments, and housekeeping edits to design docs or plans that don't
   require architectural judgment.
 - Constraints: no code changes, no architectural decisions. Do not add a session summary comment when running
-  `/gh-update-plan`; the session that delegated the work owns the session log. If an update requires a design call,
+  `/linear-update-plan`; the session that delegated the work owns the session log. If an update requires a design call,
   stop and report back.
 
 **researcher** - no matching skill.
@@ -112,7 +111,7 @@ this session"). In Codex, look it up:
 Only if neither source yields a name, use "unnamed".
 
 Keep it short. Terse direct sentences, no bullet-point sprawl. If the task is simple, 10 lines is ideal; never exceed
-~30 lines unless the user has provided a lot of unique context that can't be referenced by a plan issue.
+~30 lines unless the user has provided a lot of unique context that can't be referenced by a plan.
 
 Before printing, do a final pass and remove anything the target's instructions file (CLAUDE.md, AGENTS.md, or similar)
 already covers.

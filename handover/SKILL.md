@@ -1,7 +1,7 @@
 ---
 name: handover
 description: Prepare a handover for continuing work in a new session. Use when the user asks to "hand over", "prepare handover", "wrap up for a new session", or "context dump".
-argument-hint: "[plan-issue]"
+argument-hint: "[ENG-123|P-ENG-12]"
 allowed-tools: Bash, Read
 disable-model-invocation: true
 ---
@@ -12,10 +12,10 @@ Prepare everything needed for a new conversation to continue the current work se
    - Current repo and branch
    - Uncommitted changes (`git status`, `git diff --stat`)
    - Recent commits on this branch
-   - The plan issue (from argument, or the one referenced earlier in this conversation, or ask the user)
+   - The Linear issue or project with the plan (from argument, or the one referenced earlier in this conversation, or ask the user)
 2. **Summarize the session**: What was done, key decisions made, what's still in progress, any blockers or open questions.
 3. **Offer to persist state** before handing over:
-   - Update the plan issue (`/gh-update-plan`)
+   - Update the plan (`/linear-update-plan`)
    - Commit uncommitted changes
    Ask the user which of these to do. Skip any already done.
 4. **Capture learnings**: Review the conversation for surprises, gotchas, corrections, and non-obvious decisions. Propose where each belongs:
@@ -25,7 +25,7 @@ Prepare everything needed for a new conversation to continue the current work se
 
    User approves, edits, or drops each suggestion.
 5. **Generate a handover prompt** that the user can paste into a new session. Include:
-   - The plan issue reference (e.g. `/gh-read-plan owner/repo#12`)
+   - The plan reference (e.g. `/linear-read-plan ENG-123`)
    - The repo and branch to work in
    - A 3-5 sentence summary of where things left off
    - The specific next step to work on
@@ -33,5 +33,5 @@ Prepare everything needed for a new conversation to continue the current work se
 
 Rules:
 - Keep the handover prompt concise. It should be copy-pasteable in one go.
-- Do not include implementation details the plan issue already captures.
-- If there's no plan issue, still generate a useful handover prompt with the repo, branch, and summary.
+- Do not include implementation details the plan already captures.
+- If there's no plan, still generate a useful handover prompt with the repo, branch, and summary.
