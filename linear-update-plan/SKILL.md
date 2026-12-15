@@ -37,4 +37,6 @@ Do not change the issue's or project's description, state, assignee, labels, or 
     - Then short bullets: what was attempted and its outcome, what was learned or surprising, open questions, what remains. One line per bullet.
     - Do not list commits, PRs, or implementation details.
 
+    `save_comment` can't start a new thread on a document (Linear requires highlighted text), so it fails when the plan has no comment thread to reply under. Then write the summary straight into the **Session log** section (create it at the end if missing) under `### YYYY-MM-DD` headings, already compressed as `/linear-close-plan` would: key findings, decisions and insights only. Tell the user it went there instead of into a comment.
+
     Session comments are compressed into the **Session log** by `/linear-close-plan`. Do NOT put design decisions, gotchas, or important context in them; those belong in **Design** or **Findings**. The reverse also holds: routine progress ("implemented X", "tests pass") belongs in the session comment, never in **Findings**. A finding earns its place only if a future reader would want it after the session comments are compressed away. State each verified finding plainly, then the recommendation.
