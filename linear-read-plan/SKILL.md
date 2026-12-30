@@ -7,9 +7,9 @@ allowed-tools: Bash
 
 Read the plan for the Linear issue or project in $ARGUMENTS for the work that will be started or continued in this conversation.
 
-1. Fetch the issue (`get_issue` with `fields: ["title", "description", "status", "assignee", "project", "gitBranchName", "documents", "relations"]`) or the project (`get_project` with `includeResources: true`).
-2. Find the document titled `Plan: ...` among its documents and read it with `get_document`. If there is none, say so and suggest `/linear-create-plan`.
-3. Read the document's comments (`list_comments` with `documentId`) for `### Session:` summaries not yet compressed into the Session log.
+1. Fetch the issue or project with `RetrieveEntities`. For an Issue select `title`, `description`, `status`, `assignee`, `project`, `gitBranchName`, `documents`, `relations` and `comments`; for a Project select `name`, `description`, `content`, `status`, `documents`, `relations` and `comments`. It accepts `ENG-123` and `P-ENG-12`; resolve a project name with `SearchEntities` first.
+2. Find the document titled `Plan: ...` among its documents and read it with `RetrieveEntities` (type Document, selecting `title`, `url`, `body` and `comments`). If there is none, say so and suggest `/linear-create-plan`.
+3. Read the document's comments and their `replies` for `### Session:` summaries not yet compressed into the Session log.
 4. Read the issue's own description (Why/What) and recent issue comments for team decisions made outside the plan.
 5. For every PR in the **PRs** table, read its diff with `gh pr diff` to understand what has already been implemented.
 

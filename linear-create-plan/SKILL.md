@@ -12,9 +12,9 @@ Create a Linear document holding the detailed plan for the work in this conversa
 **Plan location.**
 - Issue ID (e.g. `ENG-123`): attach to that issue.
 - Project ID or name (e.g. `P-ENG-12`): attach to that project. Use for plans that span several issues in one project.
-- `new` or no argument: ask the user whether an issue already exists. If not, offer to create one with `save_issue` following Hornet conventions (the `hornet-linear` skill): a description with **Why** and **What** sections only, the team, and either a project (issue goes straight into the project) or none (issue enters Triage). Ask the user for team and project; don't guess.
+- `new` or no argument: ask the user whether an issue already exists. If not, offer to create one with `CreateIssue` following Hornet conventions (the `hornet-linear` skill): a description with **Why** and **What** sections only, the team, and either a project (issue goes straight into the project) or none (issue enters Triage). Ask the user for team and project; don't guess.
 
-**Guard.** One plan per issue or project. Before creating, check for an existing document titled `Plan: ...` (`get_issue` with `fields: ["documents"]`, or `get_project` with `includeResources: true`). If one exists, stop and suggest `/linear-update-plan` instead.
+**Guard.** One plan per issue or project. Before creating, check for an existing document titled `Plan: ...` (`RetrieveEntities` on the Issue or Project, selecting `documents`; it accepts `ENG-123` and `P-ENG-12`, but resolve a project name with `SearchEntities` first). If one exists, stop and suggest `/linear-update-plan` instead.
 
 Do not change the issue's or project's description, state, assignee, labels, or priority; those belong to Hornet's team process. The plan document is the agent's workspace.
 
@@ -42,8 +42,8 @@ Before creating the plan, ask the user if there are related repos with similar i
 
 Per-session summaries are not sections: `/linear-update-plan` writes them as comments on the document.
 
-Create the document with `save_document` (`title`, `content`, and `issue` or `project` as parent).
+Create the document with `CreateDocument` (`title`, `content`, and the issue or project as `parent`; a project parent needs its UUID).
 
-Linear rewrites content on save: bare domain names become links, issue IDs become `<issue>` tags, and table separators are shortened. Put domain-like names (e.g. `incident.io`) in backticks so they stay plain text. Any later `patch` must take its anchors from a fresh `get_document`, never from the text that was sent.
+Linear rewrites content on save: bare domain names become links, issue IDs become `<issue>` tags, and table separators are shortened. Put domain-like names (e.g. `incident.io`) in backticks so they stay plain text. Any later `patch` must take its context lines from a fresh read of the document `body`, never from the text that was sent.
 
 After creating, give the user the document URL and tell them they can use `/linear-read-plan` and `/linear-update-plan` to continue.
