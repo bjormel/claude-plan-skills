@@ -33,7 +33,7 @@ Before creating the plan, ask the user if there are related repos with similar i
 1. **Steps**: Numbered headings (`### Step 1: ...`, `### Step 2: ...`). Each step contains checkboxes for its sub-tasks, followed by a one-line dependency note: `Depends on: 1, 2` or `Independent`. Steps tracked as their own Linear issue: `- [ ] Sub-issue: ENG-N`. Checkboxes and the dependency line only, no prose.
 2. **Design**: The chosen approach only. Technical approach, key abstractions, boundaries, trade-offs. Rejected alternatives go under **Findings**.
 3. **Diagram**: Mermaid in a ```` ```mermaid ```` code block (Linear renders it). `sequenceDiagram` for temporal flow (request handling, pipelines, event sequences); `flowchart` with `subgraph` and `classDef` for static structure. Caption of three sentences max, no "Caption:" prefix.
-4. **Links**: Documentation, code, dashboards, related Linear issues. No PRs here.
+4. **Links**: Documentation, code, dashboards, related Linear issues. No PRs here. Each link is a list item with a one-line description of what it is and why it matters here: `- [title](url) - short description`. Group them under `###` headings (e.g. `### Docs`, `### Code`) when there are more than 10.
 5. **Useful commands**: Added when useful commands are discovered.
 6. **PRs**: Table `| PR | What | Agent session |`.
 7. **Findings**: Standalone findings with lasting value, each as `### Research: ...`, `### Considered: ...`, or `### Decision: ...`.

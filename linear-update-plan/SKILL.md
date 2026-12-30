@@ -27,7 +27,7 @@ Do not change the issue's or project's description, state, assignee, labels, or 
 4. Check off completed steps (`- [x]`) based on the work done in this conversation.
 5. If there is a diagram, check that it is still accurate; update it if not.
 6. If steps need rewording or new steps are needed, update **Steps**. Checkboxes and dependency lines only, no prose.
-7. Update **Links** with new references. No PRs here.
+7. Update **Links** with new references, described and grouped as in `linear-create-plan`. Give any existing bare link a description. No PRs here.
 8. If useful commands for testing or verifying the work were discovered, add or update **Useful commands**.
 9. **PRs** (do not skip): add or update the table `| PR | What | Agent session |`. PR column: `org/repo#N` as a link. Agent session column: the shortened session name (drop everything before the first ` - `).
 10. Review the document for outdated or incorrect information. Rewrite to state the correct information only (no strikethrough or revision notes; the plan is current state, not history).
