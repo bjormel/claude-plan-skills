@@ -13,7 +13,7 @@ Implement the plan for the Linear issue or project in $ARGUMENTS. If no argument
 4. **For each step**, in order:
    a. Implement the change.
    b. Stage and commit with a descriptive commit message. Do not reference the Linear issue or the plan. Write the message for a reader who has only this repo and was not in this session: no session-local shorthand, no references to other repos, other copies of a file, or tooling that does not exist in this repo. Reread it as that reader before committing.
-   c. Check off the step in the plan document with `save_document` and a `patch` replacing that exact `- [ ] ...` line with `- [x] ...`. Re-read the document first so the patch anchors match the current content.
+   c. Check off the step in the plan document with `UpdateDocument` and a `patch` replacing that exact `- [ ] ...` line with `- [x] ...`. Re-read the document `body` first so the patch matches the current content.
 5. **After all steps are complete**, present a summary of what was done for each step (files changed, key decisions). Tell the user to review the commits and push when ready.
 
 Rules:
