@@ -14,7 +14,7 @@ Always fetch the document and its comments fresh before editing. Apply edits as 
 1. Read the document, its comments, and the issue to understand the full history of the work.
 2. Check off completed steps (`- [x]`) based on the work done.
 3. Verify that all steps are checked off. If any are incomplete, ask the user whether to proceed or leave the plan open.
-4. Finalize **PRs** as the table `| PR | What | Agent session |`, reformatting an older format if needed.
+4. Finalize **PRs** as the table `| PR | What | Agent session |`, reformatting an older format if needed. Tidy **Links** as `linear-update-plan` step 7 describes.
 5. **Compress session comments**: collect every `### Session:` comment and reply on the document into a **Session log** section with dated sub-headings (`### YYYY-MM-DD`). Keep only key findings, decisions, and insights; drop sessions with nothing noteworthy. Then delete those comments with `DeleteComment`. Never delete other comments; they were written by people. If someone replied under a session comment, leave that thread in place and tell the user, since deleting its first comment also deletes the replies.
 6. **Capture learnings**: review the work for non-obvious discoveries worth persisting. Ask the user "Anything worth capturing?" and propose where each belongs:
    - **Instructions file** (CLAUDE.md or similar): conventions, gotchas, build quirks

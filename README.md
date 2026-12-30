@@ -15,7 +15,7 @@ Use a GitHub issue as a persistent plan:
 | `/gh-create-plan` | Creates a structured GitHub issue with steps, design, diagram, links, and agent sessions as separate comments |
 | `/gh-read-plan` | Reads the issue, identifies completed and pending steps, and briefs the session |
 | `/gh-implement-plan` | Works through steps in order, commits after each step, checks off checkboxes |
-| `/gh-update-plan` | Updates the issue with progress, tracks which agent sessions worked on it. Supports `--preview` (diff before uploading) |
+| `/gh-update-plan` | Updates the issue with progress, tracks which agent sessions worked on it. Edits existing comments through a helper script that refuses to overwrite concurrent edits and verifies each write. Supports `--preview` (diff before uploading) |
 | `/gh-close-plan` | Consolidates session logs, captures learnings, finalizes PRs table, and closes |
 | `/gh-create-pr` | Creates a PR using `--web` to open the browser with title and body pre-filled for editing |
 | `/handover` | Prepares a handover prompt for continuing work in a new session |
@@ -77,9 +77,11 @@ Both fields are optional. If only one is set, it's used by default. `/gh-create-
 ## Requirements
 
 - [GitHub CLI (`gh`)](https://cli.github.com/) authenticated
+- [`jq`](https://jqlang.org/)
+- Python 3, for the `gh-update-plan` helper script
 
 ## Related
 
 - [claude-review-skills](https://github.com/gjoranv/claude-review-skills) - skills for the PR review cycle; `/prompt-session reviewer` points at its `/gh-review-pr`
 - [Claude Code Doesn't Remember. Here's How I Fixed That.](https://medium.com/@gjoranv/claude-code-doesnt-remember-here-s-how-i-fixed-that-0992cbeb6d37) - how these skills work and why GitHub issues are the persistence layer
-- [I Don't Start With a Plan. Here's What I Do First.](https://medium.com/@gjoranv/i-dont-start-with-a-plan-here-s-what-i-do-first-9f6192177298) - the investigation phase before creating a plan, and the handover skill for continuing across sessions
+- [Vibe Coding Works Until It Doesn't. Here's What I Do Instead.](https://medium.com/@gjoranv/i-dont-start-with-a-plan-here-s-what-i-do-first-9f6192177298) - the investigation phase before creating a plan, and the handover skill for continuing across sessions
